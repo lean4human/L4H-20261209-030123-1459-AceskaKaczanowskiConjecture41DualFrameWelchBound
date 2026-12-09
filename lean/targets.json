@@ -24,6 +24,30 @@
           "value": "该猜想询问，空间维数与框架长度是否足以为框架及其任意对偶之间的非对角交叉相关给出 Welch 型下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+        "correspondence": {
+          "conclusion": "The maximum off-diagonal magnitude is at least the real square root of (nk − n²)/(k²(k − 1)).",
+          "correspondence": "Reindex by i ↦ i + 1 and exchange the inner-product arguments to translate the convention on linearity. The finite nonempty supremum in Lean equals the maximum.",
+          "definitions": "Definitions 1 and 3 supply the finite spanning and dual reconstruction predicates. Section 4 gives the off-diagonal maximum.",
+          "hypotheses": "For each field, n and k with k ≥ n and k ≥ 2, take every spanning frame F and every dual G satisfying the two reconstruction identities.",
+          "reviewer": "site-review-XmT3o72INB890TZllbs4rt-HCR2Zn9NgtpMwwLZ3kLY",
+          "scope": "The full lower-bound assertion for real and complex spaces. The real counterexample refutes their conjunction.",
+          "source_statement": "Aceska and Kaczanowski, Cross-Frame Potential, arXiv:2205.05613v3, §4.2, printed and PDF p. 17, Conjecture 41, Eq. (21)."
+        },
+        "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+        "domains": "The real and complex Euclidean spaces have coordinates indexed by Fin n. Both frame sequences are indexed by Fin k.",
+        "evidence": {
+          "audit_sha256": "1965f1c1e412b1469a711f56c441889df398405df6605af2f724bfd21d2fe7b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75608ff47789dd7c111cf1f2989b3a20884457d69fa252d969a9cbe82afb18e1"
+        },
+        "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+        "preparer": "site-publication-6ea8ab9994addcc6732843c564f9805ad0438fae",
+        "reviewer": "site-review-XmT3o72INB890TZllbs4rt-HCR2Zn9NgtpMwwLZ3kLY",
+        "source_sha256": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986",
+        "target_digest": "730099a91fbb2c83f9849274308610800ec1d816854bfe58620161ab271ae10f"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -35,7 +59,7 @@
         "revision": "6ea8ab9994addcc6732843c564f9805ad0438fae",
         "sha256": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "730099a91fbb2c83f9849274308610800ec1d816854bfe58620161ab271ae10f"
     }
   }
