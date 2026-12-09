@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+      "clause": "fields",
+      "conclusion": "The bound must hold in each field.",
+      "definitions": "The real and complex Euclidean spaces have coordinates indexed by Fin n. Both frame sequences are indexed by Fin k.",
+      "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+      "hypotheses": "Each conjunct imposes the same field-specific conditions.",
+      "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+      "quantifiers": "The assertion ranges over both scalar fields given at the start of §2.",
+      "scope_and_credit": "Roza Aceska and McKenna Kaczanowski posed the conjecture in 2022. Lemma 33 establishes the bound under the equal-diagonal hypothesis. Section 4.2 also proves it in case (b) of its energy split. TrureTuring's CrossFrameWelchBoundRefutation.result supplies a formal real counterexample at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+      "clause": "length-and-span",
+      "conclusion": "The bound applies to every frame and dual pair of the stated length.",
+      "definitions": "Definition 1 identifies finite frames with spanning families. The span of Set.range implements this criterion.",
+      "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+      "hypotheses": "Definition 1 requires k ≥ n. The maximum and denominator require k ≥ 2. The two spanning conditions occur in crossFrameSpans F and crossFrameDual F G.",
+      "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+      "quantifiers": "All dimensions n and all lengths k, with all ordered pairs F, G of that length.",
+      "scope_and_credit": "Roza Aceska and McKenna Kaczanowski posed the conjecture in 2022. Lemma 33 establishes the bound under the equal-diagonal hypothesis. Section 4.2 also proves it in case (b) of its energy split. TrureTuring's CrossFrameWelchBoundRefutation.result supplies a formal real counterexample at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+      "clause": "dual-reconstructions",
+      "conclusion": "The target tests the bound for the full family of duals.",
+      "definitions": "Definition 3 has both reconstructing sums. Swapping the arguments translates the linear-first paper convention to Mathlib's linear-second convention.",
+      "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+      "hypotheses": "Any dual frame qualifies, including the canonical dual.",
+      "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+      "quantifiers": "Every choice of dual frame G and every vector x in each reconstruction equation.",
+      "scope_and_credit": "Roza Aceska and McKenna Kaczanowski posed the conjecture in 2022. Lemma 33 establishes the bound under the equal-diagonal hypothesis. Section 4.2 also proves it in case (b) of its energy split. TrureTuring's CrossFrameWelchBoundRefutation.result supplies a formal real counterexample at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+      "clause": "off-diagonal-magnitude",
+      "conclusion": "The left-hand side of Eq. (21) equals crossFrameCoherence F G.",
+      "definitions": "Section 4 uses the largest modulus, which equals the Lean supremum of norms on this finite nonempty subtype.",
+      "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The inequality of the two indices excludes precisely the diagonal.",
+      "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+      "quantifiers": "Every ordered pair of distinct indices.",
+      "scope_and_credit": "Roza Aceska and McKenna Kaczanowski posed the conjecture in 2022. Lemma 33 establishes the bound under the equal-diagonal hypothesis. Section 4.2 also proves it in case (b) of its energy split. TrureTuring's CrossFrameWelchBoundRefutation.result supplies a formal real counterexample at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+      "clause": "welch-lower-bound",
+      "conclusion": "Eq. (21) asserts that coherence is at least this square root.",
+      "definitions": "The casts put all arithmetic under the square root in ℝ.",
+      "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The radicand is nonnegative and the denominator is positive.",
+      "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+      "quantifiers": "Each admissible frame and dual in each field.",
+      "scope_and_credit": "Roza Aceska and McKenna Kaczanowski posed the conjecture in 2022. Lemma 33 establishes the bound under the equal-diagonal hypothesis. Section 4.2 also proves it in case (b) of its energy split. TrureTuring's CrossFrameWelchBoundRefutation.result supplies a formal real counterexample at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75608ff47789dd7c111cf1f2989b3a20884457d69fa252d969a9cbe82afb18e1",
+  "repository": "lean4human/L4H-20261209-030123-1459-AceskaKaczanowskiConjecture41DualFrameWelchBound",
+  "reviewer_operation": "site-review-XmT3o72INB890TZllbs4rt-HCR2Zn9NgtpMwwLZ3kLY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual problem and frozen Lean target preserve both fields, all quantified frames and their arbitrary duals, the complete off-diagonal maximum and the direction of Eq. (21). The explicit condition k ≥ 2 makes both source expressions well-defined. The equal-diagonal and case (b) conditions occur in the partial proof only. The other conjectures and Remark 29 have distinct conclusions.",
+  "source_digest": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986",
+  "target_id": "proposition"
+}
