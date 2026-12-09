@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The space is $\\mathbb R^n$ or $\\mathbb C^n$",
+      "id": "fields",
+      "lean_fragment": "crossFrameWelchBound ℝ ∧ crossFrameWelchBound ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $k\\ge n$ and $k\\ge 2$ so that the maximum is over a nonempty set. The families $F$ and $G$ both span the space",
+      "id": "length-and-span",
+      "lean_fragment": "n ≤ k → 2 ≤ k → crossFrameSpans F → crossFrameDual F G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nx=\\sum_{i=1}^k\\langle x,g_i\\rangle f_i=\\sum_{i=1}^k\\langle x,f_i\\rangle g_i\n$$",
+      "id": "dual-reconstructions",
+      "lean_fragment": "crossFrameSpans G ∧\n    (∀ x, ∑ i, ⟪G i, x⟫_𝕜 • F i = x) ∧\n    (∀ x, ∑ i, ⟪F i, x⟫_𝕜 • G i = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\max_{1\\le i,j\\le k,\\ i\\ne j}|\\langle f_i,g_j\\rangle|",
+      "id": "off-diagonal-magnitude",
+      "lean_fragment": "⨆ p : {p : Fin k × Fin k // p.1 ≠ p.2}, ‖⟪G p.val.2, F p.val.1⟫_𝕜‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\;\\ge\\; \\sqrt{\\frac{nk-n^2}{k^2(k-1)}}\\,?",
+      "id": "welch-lower-bound",
+      "lean_fragment": "Real.sqrt (((n : ℝ) * k - (n : ℝ) ^ 2) /\n        ((k : ℝ) ^ 2 * ((k : ℝ) - 1))) ≤ crossFrameCoherence F G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ea8ab9994addcc6732843c564f9805ad0438fae",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 41 asks whether dimension and frame length force this Welch-type lower bound. A real frame of three vectors in dimension two and its canonical dual give 3/19, below the proposed 1/3.",
+      "credit": "Roza Aceska and McKenna Kaczanowski posed the conjecture in 2022. Lemma 33 establishes the bound under the equal-diagonal hypothesis. Section 4.2 also proves it in case (b) of its energy split. TrureTuring's CrossFrameWelchBoundRefutation.result supplies a formal real counterexample at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "motivation": "Coherence measures the largest off-diagonal cross correlation between a frame and its dual.",
+      "statement": "For a frame $F=(f_i)_{i=1}^k$ and a dual frame $G=(g_i)_{i=1}^k$, write $\\operatorname{Gr}(F,G)$ for the matrix with entries $\\langle f_i,g_j\\rangle$. Does every such pair satisfy\n$$\n\\mu(\\operatorname{Gr}(F,G))\n=\\max_{1\\le i,j\\le k,\\ i\\ne j}|\\langle f_i,g_j\\rangle|\n\\;\\ge\\; \\sqrt{\\frac{nk-n^2}{k^2(k-1)}}\\,?\n$$",
+      "title": "Aceska–Kaczanowski Conjecture 41 on the Welch bound for dual frames"
+    },
+    "zh": {
+      "contribution": "猜想 41 问空间维数与框架长度能否保证所提的 Welch 型下界。一个二维三向量实框架与其典范对偶的相干度为 3/19，低于所提下界 1/3。",
+      "credit": "Roza Aceska 和 McKenna Kaczanowski 于 2022 年提出猜想，并在引理 33 和第 4.2 节分别证明了等对角与能量分支 (b) 的下界。TrureTuring 固定提交 150fa8326d7ceb83d193426db10090878718f520 的 CrossFrameWelchBoundRefutation.result 形式化验证了实数反例。",
+      "motivation": "相干度衡量框架及其对偶在不同指标间的最大交叉相关。",
+      "statement": "设 $F=(f_i)_{i=1}^k$ 为框架，$G=(g_i)_{i=1}^k$ 为其任意对偶框架，并记 $\\operatorname{Gr}(F,G)$ 为元素是 $\\langle f_i,g_j\\rangle$ 的交叉 Gram 矩阵。每一对这样的框架是否都满足\n$$\n\\mu(\\operatorname{Gr}(F,G))\n=\\max_{1\\le i,j\\le k,\\ i\\ne j}|\\langle f_i,g_j\\rangle|\n\\;\\ge\\; \\sqrt{\\frac{nk-n^2}{k^2(k-1)}}\\,?\n$$",
+      "title": "Aceska–Kaczanowski 猜想 41：对偶框架的 Welch 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-030123-1459-AceskaKaczanowskiConjecture41DualFrameWelchBound",
+  "review_scope": {
+    "boundary_cases": "The maximum and the quotient of Eq. (21) are defined for k ≥ 2. For k = n ≥ 2 or n = 0 and k ≥ 2 the proposed lower bound is zero.",
+    "correspondence": {
+      "conclusion": "The maximum off-diagonal magnitude is at least the real square root of (nk − n²)/(k²(k − 1)).",
+      "correspondence": "Reindex by i ↦ i + 1 and exchange the inner-product arguments to translate the convention on linearity. The finite nonempty supremum in Lean equals the maximum.",
+      "definitions": "Definitions 1 and 3 supply the finite spanning and dual reconstruction predicates. Section 4 gives the off-diagonal maximum.",
+      "hypotheses": "For each field, n and k with k ≥ n and k ≥ 2, take every spanning frame F and every dual G satisfying the two reconstruction identities.",
+      "reviewer": "site-review-XmT3o72INB890TZllbs4rt-HCR2Zn9NgtpMwwLZ3kLY",
+      "scope": "The full lower-bound assertion for real and complex spaces. The real counterexample refutes their conjunction.",
+      "source_statement": "Aceska and Kaczanowski, Cross-Frame Potential, arXiv:2205.05613v3, §4.2, printed and PDF p. 17, Conjecture 41, Eq. (21)."
+    },
+    "dependencies": "The target imports Mathlib's PiL2. The independently compiled Solution.lean connects the real branch to the fixed TrureTuring result. Its axiom closure is propext, Classical.choice and Quot.sound.",
+    "domains": "The real and complex Euclidean spaces have coordinates indexed by Fin n. Both frame sequences are indexed by Fin k.",
+    "nonvacuity": "An orthonormal basis and its self-dual pair are admissible for n = k ≥ 2. The real counterexample at n = 2, k = 3 satisfies both spanning and both reconstruction conditions.",
+    "preparer": "site-publication-6ea8ab9994addcc6732843c564f9805ad0438fae",
+    "reviewer": "site-review-XmT3o72INB890TZllbs4rt-HCR2Zn9NgtpMwwLZ3kLY",
+    "source_sha256": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986",
+    "target_digest": "730099a91fbb2c83f9849274308610800ec1d816854bfe58620161ab271ae10f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKenna Kaczanowski"
+    ],
+    "locator": "arXiv:2205.05613v3, §4.2, printed and PDF p. 17, Conjecture 41, equation (21).",
+    "path": "README.md",
+    "prior_credit": "Aceska and Kaczanowski proposed the unrestricted bound in Conjecture 41 and established it under additional hypotheses in arXiv v3. TrureTuring supplied a formal refutation using a real frame of three vectors and its canonical dual.",
+    "revision": "6ea8ab9994addcc6732843c564f9805ad0438fae",
+    "sha256": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986"
+  },
+  "source_digest": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986",
+  "sources": {
+    "README.md": {
+      "sha256": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped InnerProductSpace\n\n/-- A finite frame spans its Euclidean space. -/\ndef crossFrameSpans {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F : Fin k → EuclideanSpace 𝕜 (Fin n)) : Prop :=\n  Submodule.span 𝕜 (Set.range F) = ⊤\n\n/-- The second family spans and both dual reconstruction identities hold.\nMathlib's inner product is linear in its second argument. -/\ndef crossFrameDual {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) : Prop :=\n  crossFrameSpans G ∧\n    (∀ x, ∑ i, ⟪G i, x⟫_𝕜 • F i = x) ∧\n    (∀ x, ∑ i, ⟪F i, x⟫_𝕜 • G i = x)\n\n/-- The supremum is a maximum for a family of length at least two. -/\nnoncomputable def crossFrameCoherence {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) : ℝ :=\n  ⨆ p : {p : Fin k × Fin k // p.1 ≠ p.2}, ‖⟪G p.val.2, F p.val.1⟫_𝕜‖\n\ndef crossFrameWelchBound (𝕜 : Type) [RCLike 𝕜] : Prop :=\n  ∀ (n k : ℕ) (F G : Fin k → EuclideanSpace 𝕜 (Fin n)),\n    n ≤ k → 2 ≤ k → crossFrameSpans F → crossFrameDual F G →\n      Real.sqrt (((n : ℝ) * k - (n : ℝ) ^ 2) /\n        ((k : ℝ) ^ 2 * ((k : ℝ) - 1))) ≤ crossFrameCoherence F G\n\n/-- Aceska and Kaczanowski, arXiv:2205.05613v3, Conjecture 41, equation (21). -/\ndef wishpool_target_prop : Prop :=\n  crossFrameWelchBound ℝ ∧ crossFrameWelchBound ℂ\n",
+    "state": "preparing",
+    "target_digest": "730099a91fbb2c83f9849274308610800ec1d816854bfe58620161ab271ae10f"
+  },
+  "target_id": "proposition"
+}
