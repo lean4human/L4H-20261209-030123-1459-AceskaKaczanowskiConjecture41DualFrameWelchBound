@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-030123-1459-AceskaKaczanowskiConjecture41DualFrameWelchBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a frame $F=(f_i)_{i=1}^k$ and a dual frame $G=(g_i)_{i=1}^k$, write $\\operatorname{Gr}(F,G)$ for the matrix with entries $\\langle f_i,g_j\\rangle$. Does every such pair satisfy\n$$\n\\mu(\\operatorname{Gr}(F,G))\n=\\max_{1\\le i,j\\le k,\\ i\\ne j}|\\langle f_i,g_j\\rangle|\n\\;\\ge\\; \\sqrt{\\frac{nk-n^2}{k^2(k-1)}}\\,?\n$$",
+          "title": "Aceska–Kaczanowski Conjecture 41 on the Welch bound for dual frames",
+          "value": "The conjecture asks whether the dimension and the frame length alone force a Welch-type lower bound on off-diagonal cross correlations between a frame and an arbitrary dual."
+        },
+        "zh": {
+          "statement": "设 $F=(f_i)_{i=1}^k$ 为框架，$G=(g_i)_{i=1}^k$ 为其任意对偶框架，并记 $\\operatorname{Gr}(F,G)$ 为元素是 $\\langle f_i,g_j\\rangle$ 的交叉 Gram 矩阵。每一对这样的框架是否都满足\n$$\n\\mu(\\operatorname{Gr}(F,G))\n=\\max_{1\\le i,j\\le k,\\ i\\ne j}|\\langle f_i,g_j\\rangle|\n\\;\\ge\\; \\sqrt{\\frac{nk-n^2}{k^2(k-1)}}\\,?\n$$",
+          "title": "Aceska–Kaczanowski 猜想 41：对偶框架的 Welch 下界",
+          "value": "该猜想询问，空间维数与框架长度是否足以为框架及其任意对偶之间的非对角交叉相关给出 Welch 型下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKenna Kaczanowski"
+        ],
+        "locator": "arXiv:2205.05613v3, §4.2, printed and PDF p. 17, Conjecture 41, equation (21).",
+        "path": "README.md",
+        "prior_credit": "Aceska and Kaczanowski proposed the unrestricted bound in Conjecture 41 and established it under additional hypotheses in arXiv v3. TrureTuring supplied a formal refutation using a real frame of three vectors and its canonical dual.",
+        "revision": "6ea8ab9994addcc6732843c564f9805ad0438fae",
+        "sha256": "15390298c1383acadb240e33ae705b200305c104325b5b4a077b36b77870e986"
+      },
+      "state": "preparing",
+      "target_digest": "730099a91fbb2c83f9849274308610800ec1d816854bfe58620161ab271ae10f"
+    }
+  }
 }
